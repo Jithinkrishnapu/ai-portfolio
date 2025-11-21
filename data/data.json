@@ -1,0 +1,107 @@
+{
+  "name": "Jithin Krishna",
+  "role": "Senior React Native Developer",
+  "location": "Kerala, India",
+  "overview": "Experienced Senior React Native Developer with 3+ years of experience building secure, scalable, and high-performance fintech & healthcare applications. Expert in architecting mobile solutions, app security, mentoring developers, and product collaboration.",
+  
+  "skills": {
+    "languages": ["JavaScript", "TypeScript"],
+    "frontend": ["React", "Next.js", "Vite", "Tailwind CSS", "Styled Components"],
+    "mobile": ["React Native"],
+    "state_management": ["Zustand", "TanStack Query"],
+    "backend": ["Node.js", "Express.js", "Strapi"],
+    "cloud_and_db": ["Firebase", "AWS CodeBuild Pipeline"],
+    "security": ["FreeRASP", "SSL Pinning", "Threat Monitoring"],
+    "payments_and_analytics": ["Cashfree SDK", "Mixpanel", "AppsFlyer"],
+    "other_tools": ["Git", "NPM", "Yarn"],
+    "methodologies": ["Agile", "Scrum"]
+  },
+
+  "experience": [
+    {
+      "company": "Mykare Health",
+      "duration": "Nov 2021 – Present",
+      "title": "Senior React Native Developer",
+      "responsibilities": [
+        "Architected and led the development of Mykare App, a hybrid fintech-healthcare platform.",
+        "Built InstaKare — a healthcare on-demand service similar to Uber, connecting patients with caregivers and transport.",
+        "Integrated AppsFlyer for deep linking, Mixpanel for analytics, and Cashfree SDK for secure transactions.",
+        "Implemented advanced security features including FreeRASP, SSL Pinning, and real-time threat monitoring.",
+        "Developed a custom OTA (Over-The-Air) update system to deploy instant updates.",
+        "Managed Play Store/TestFlight staged rollouts and feature flags.",
+        "Collaborated with design and product teams and mentored junior developers."
+      ],
+      "key_achievements": [
+        "Zero-Touch Mutual Fund Onboarding using provider APIs.",
+        "Real-time security enhancements and app hardening.",
+        "Delivered a large-scale hybrid fintech-healthcare system efficiently.",
+        "Led cross-functional teams to achieve product milestones."
+      ]
+    },
+    {
+      "company": "Ambrezent Tech, Thrissur",
+      "duration": "Jun 2021 – Oct 2021",
+      "title": "Software Developer",
+      "responsibilities": [
+        "Reviewed and maintained existing client projects.",
+        "Improved UI/UX and application performance.",
+        "Integrated secure API communication flows.",
+        "Implemented Firebase Authentication (Google, Facebook, Phone).",
+        "Redesigned interfaces based on client requirements."
+      ]
+    },
+    {
+      "company": "Delivery Basket, Thrissur",
+      "duration": "Jun 2020 – Oct 2020",
+      "title": "Technical Support",
+      "responsibilities": [
+        "Managed database updates and workflow scheduling.",
+        "Corrected data inconsistencies and ensured accuracy.",
+        "Handled large-scale data processing and validation."
+      ]
+    }
+  ],
+
+  "projects": [
+    {
+      "id": "mykare-app",
+      "name": "Mykare App (Finhealth Platform)",
+      "description": "A futuristic hybrid fintech-healthcare app enabling users to invest in mutual funds and digital gold while also booking patient care services.",
+      "tech": ["React Native", "TypeScript", "Firebase", "AppsFlyer", "Mixpanel", "Cashfree SDK", "FreeRASP", "SSL Pinning", "OTA Updates"],
+      "thumbnail": "/projects/mykare.png",
+      "caseStudy": "/projects/mykare/case-study.md"
+    },
+    {
+      "id": "instakare",
+      "name": "InstaKare",
+      "description": "On-demand healthcare service connecting patients with caregivers and transport, similar to Uber for healthcare.",
+      "tech": ["React Native", "TypeScript", "Firebase", "Mixpanel"],
+      "thumbnail": "/projects/instakare.png",
+      "caseStudy": "/projects/instakare/case-study.md"
+    },
+    {
+      "id": "karemitra",
+      "name": "KareMitra",
+      "description": "A patient referral app for ASHA workers, medical staff, and travel agencies. Includes Google Places API and Firebase for real-time notifications.",
+      "tech": ["React Native", "Firebase", "Google Places API"],
+      "thumbnail": "/projects/karemitra.png",
+      "caseStudy": "/projects/karemitra/case-study.md"
+    },
+    {
+      "id": "karebuddy",
+      "name": "KareBuddy",
+      "description": "Caretaker workflow management app for hospitals. Sole developer for both Android and iOS development.",
+      "tech": ["React Native", "Styled Components", "Firebase"],
+      "thumbnail": "/projects/karebuddy.png",
+      "caseStudy": "/projects/karebuddy/case-study.md"
+    },
+    {
+      "id": "kareflow",
+      "name": "KareFlow & KareFlow SaaS",
+      "description": "CRM mobile app and SaaS platform with modules for Analytics, Leads, Marketing, and Bookings. Includes Truecaller-like popover for incoming calls.",
+      "tech": ["React Native", "React", "Tailwind", "Firebase"],
+      "thumbnail": "/projects/kareflow.png",
+      "caseStudy": "/projects/kareflow/case-study.md"
+    }
+  ]
+}
