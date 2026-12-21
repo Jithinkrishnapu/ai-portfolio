@@ -1,202 +1,122 @@
-import data from "@/data/data.json";
-import { askGemini } from "./utils/gemini";
+import data from '@/data/data.json'
+import { projects, type Project } from '@/lib/site'
+import { askGemini } from './utils/gemini'
 
-export async function getRuleBasedResponse(
-  input: string
-): Promise<{ text: string; projects?: any[] }> {
-  const lowerInput = input.toLowerCase().trim();
+/** The rich section dropped in under an answer. */
+export type Block = 'projects' | 'skills' | 'journey' | 'about' | 'location' | 'contact' | 'codenzic'
 
-  // ============================
-  // 🧩 UTILITIES
-  // ============================
+export type Answer = {
+  text: string
+  block?: Block
+  /** Set when the question named one project. */
+  projectId?: string
+  followUps: string[]
+}
 
-  const formatSkills = () => {
-    if (typeof data.skills === "object" && !Array.isArray(data.skills)) {
-      return Object.entries(data.skills)
-        .map(([category, items]) => `• ${category.toUpperCase()}: ${items.join(", ")}`)
-        .join("\n");
+const has = (input: string, ...patterns: RegExp[]) => patterns.some((p) => p.test(input))
+
+const findProject = (input: string): Project | undefined =>
+  projects.find((p) => {
+    const names = [p.id.replace(/-/g, ' '), p.name.toLowerCase().split(/ \(| & /)[0]]
+    return names.some((n) => input.includes(n))
+  })
+
+function ruleFor(raw: string): Answer | null {
+  const input = raw.toLowerCase().trim()
+
+  // Only a bare greeting gets a greeting. "Hey, what have you built?" is a question.
+  if (/^(hi+|hello|hey+|hai|yo|sup|good (morning|afternoon|evening))( there| jithin)?[\s!.,?👋]*$/.test(input)) {
+    return {
+      text: "Hey, good to have you here. Ask me what I've built, how I work, or what we could build together.",
+      followUps: ["What have you built?", 'What is Codenzic?', 'How do I reach you?'],
     }
-    return data.skills.join(", ");
-  };
+  }
 
-  const formatExperience = () => {
-    return data.experience
-      .map((exp) => {
-        const roles = exp.responsibilities
-          ? exp.responsibilities.join("\n• ")
-          : exp.roles
-              ?.map((r) => `\n${r.title}:\n• ${r.highlights.join("\n• ")}`)
-              .join("\n");
+  // "Why…" and "How do you…" want reasoning, not a canned section. "How do I reach you?" still matches below.
+  if (/^(why|how (do|did|would|can|could) you|how (long|much|many|often))\b/.test(input)) return null
 
-        return `🏢 ${exp.company} (${exp.duration || "Duration N/A"})\n${roles}`;
-      })
-      .join("\n\n");
-  };
-
-  const formatOverview = () => {
-    return `Hi! I'm ${data.name}, a ${data.role} based in ${data.location}.\n\n${data.overview}`;
-  };
-
-  // ============================
-  // 👋 GREETINGS
-  // ============================
-
-  const greetingWords = [
-    "hi",
-    "hello",
-    "hey",
-    "hai",
-    "yo",
-    "sup",
-    "good morning",
-    "good afternoon",
-    "good evening",
-  ];
-
-  const isGreeting = greetingWords.some((word) => {
-    return (
-      lowerInput === word ||
-      lowerInput.startsWith(word + " ") ||
-      lowerInput.endsWith(" " + word) ||
-      lowerInput.includes(" " + word + " ")
-    );
-  });
-
-  if (isGreeting) {
-    const greetings = [
-      "Hey there! 👋 How can I help you today?",
-      "Hello! 😄 What would you like to know about me?",
-      "Hi! 🚀 Ask me anything — projects, experience, skills, or my background.",
-      "Hey! 😊 I’m here to tell you anything about my work. Try asking about 'projects'!",
-      "Hello! 👨‍💻 Want to explore my portfolio or know what I’ve built?",
-    ];
-
+  const project = findProject(input)
+  if (project) {
     return {
-      text: greetings[Math.floor(Math.random() * greetings.length)],
-    };
+      text: `${project.name} is one of the products I worked on at ${project.company}. ${project.description}`,
+      block: 'projects',
+      projectId: project.id,
+      followUps: ['Show me all projects', "What's your tech stack?", 'Can we build something similar?'],
+    }
   }
 
-  // ============================
-  // 📁 PROJECTS
-  // ============================
-
-  if (
-    lowerInput.includes("project") ||
-    lowerInput.includes("projects") ||
-    lowerInput.includes("show projects") ||
-    lowerInput.includes("portfolio") ||
-    lowerInput.includes("case study") ||
-    lowerInput.includes("case studies") ||
-    lowerInput.includes("works") ||
-    lowerInput.includes("work you did")
-  ) {
+  if (has(input, /\b(contact|e-?mail|hire|hiring|whatsapp|linkedin|get in touch|book a call|work with you|work together|build something)\b/, /\breach (you|out)\b/, /\bconnect with\b/)) {
     return {
-      text: `Here are the projects I've worked on:`,
-      projects: data.projects,
-    };
+      text: "Let's talk. Email is the best place to start, and WhatsApp is the quickest.",
+      block: 'contact',
+      followUps: ['Where are you based?', 'What is Codenzic?', 'Show me your work'],
+    }
   }
 
-  // ============================
-  // 🧠 SKILLS
-  // ============================
-
-  if (
-    lowerInput.includes("skill") ||
-    lowerInput.includes("skills") ||
-    lowerInput.includes("technology") ||
-    lowerInput.includes("tech stack")
-  ) {
+  if (has(input, /\b(resume|résumé|cv)\b/)) {
     return {
-      text: `Here is a breakdown of my technical skillset:\n\n${formatSkills()}`,
-    };
+      text: "My career path is below. If you need a formal CV, email me and tell me what it's for.",
+      block: 'journey',
+      followUps: ['How do I reach you?', "What's your tech stack?"],
+    }
   }
 
-  // ============================
-  // 🧳 EXPERIENCE
-  // ============================
-
-  if (
-    lowerInput.includes("experience") ||
-    lowerInput.includes("career") ||
-    lowerInput.includes("background") ||
-    lowerInput.includes("work history") ||
-    lowerInput.includes("job")
-  ) {
+  if (has(input, /\b(codenzic|your company|your startup)\b/)) {
     return {
-      text: `Here is my professional experience:\n\n${formatExperience()}`,
-    };
+      text: 'Codenzic Innovations is the company I co-founded. We build software that solves real business problems, from Kochi, for India and the GCC.',
+      block: 'codenzic',
+      followUps: ['Show me your work', 'Can we work together?', 'What was your path here?'],
+    }
   }
 
-  // ============================
-  // 🧍 ABOUT ME
-  // ============================
-
-  if (
-    lowerInput.includes("about") ||
-    lowerInput.includes("introduce") ||
-    lowerInput.includes("who are you") ||
-    lowerInput.includes("tell me about")
-  ) {
-    return { text: formatOverview() };
-  }
-
-  // ============================
-  // 🌍 LOCATION
-  // ============================
-
-  if (
-    lowerInput.includes("where are you from") ||
-    lowerInput.includes("your place") ||
-    lowerInput.includes("which place") ||
-    lowerInput.includes("hometown") ||
-    lowerInput.includes("where do you live")
-  ) {
+  if (has(input, /\b(projects|portfolio|case stud(y|ies)|your work|shipped)\b/, /\bhave you (built|made|worked on)\b/, /\bwork you did\b/)) {
     return {
-      text: `I'm from ${data.location}. It's a beautiful place that inspires me while building apps.`,
-    };
+      text: "Here's a selection, from retail and enterprise systems at Codenzic to healthcare products at Mykare. Open any card for the detail.",
+      block: 'projects',
+      followUps: ['Tell me about TyreSelect', "What's your tech stack?", 'Can we work together?'],
+    }
   }
 
-  // ============================
-  // 🏆 ACHIEVEMENTS
-  // ============================
-
-  if (lowerInput.includes("achievement") || lowerInput.includes("achievements")) {
-    const achievements = data.experience[0]?.key_achievements?.join("\n• ");
+  if (has(input, /\b(skills?|technolog(y|ies)|tech stack|stack|tools|languages)\b/)) {
     return {
-      text: achievements
-        ? `Some of my key achievements:\n• ${achievements}`
-        : `I have multiple accomplishments across major projects.`,
-    };
+      text: 'This is the toolkit I reach for. I pick from it by business problem, not by trend.',
+      block: 'skills',
+      followUps: ['Show me your work', 'What was your path here?', 'What is Codenzic?'],
+    }
   }
 
-  // ============================
-  // 📞 CONTACT
-  // ============================
-
-  if (
-    lowerInput.includes("contact") ||
-    lowerInput.includes("reach") ||
-    lowerInput.includes("email") ||
-    lowerInput.includes("connect")
-  ) {
-    return { text: `You can contact me via email or LinkedIn any time.` };
+  if (has(input, /\b(where are you|where do you live|which place|your place|hometown|location|based|time ?zone)\b/)) {
+    return {
+      text: "I'm in Muscat, Oman. Codenzic is based in Kochi, and we work across India and the GCC.",
+      block: 'location',
+      followUps: ['How do I reach you?', 'What is Codenzic?'],
+    }
   }
 
-  // ============================
-  // 📄 RESUME
-  // ============================
-
-  if (lowerInput.includes("resume") || lowerInput.includes("cv") || lowerInput.includes("download")) {
-    return { text: `You can download my latest resume directly from the website.` };
+  if (has(input, /\b(experience|career|background|work history|jobs?|journey|path|achievements?|mykare)\b/)) {
+    return {
+      text: 'I went from writing production code to shaping company strategy. Each step moved my focus from features to outcomes.',
+      block: 'journey',
+      followUps: ['Show me your work', 'What is Codenzic?', "What's your tech stack?"],
+    }
   }
 
-  // ============================
-  // 🤖 GEMINI FALLBACK AI RESPONSE
-  // ============================
+  if (has(input, /\b(who are you|introduce yourself|about (you|yourself|jithin)|who is jithin)\b/)) {
+    return {
+      text: data.overview,
+      block: 'about',
+      followUps: ['Show me your work', 'What was your path here?', 'How do I reach you?'],
+    }
+  }
 
-  const aiReply = await askGemini(input);
+  return null
+}
 
-  return {
-    text: aiReply,
-  };
+export type HistoryItem = { role: 'user' | 'assistant'; text: string }
+
+export async function getAnswer(input: string, history: HistoryItem[], signal: AbortSignal): Promise<Answer> {
+  const rule = ruleFor(input)
+  if (rule) return rule
+  const text = await askGemini(input, history, signal)
+  return { text, followUps: ['Show me your work', 'What is Codenzic?', 'How do I reach you?'] }
 }

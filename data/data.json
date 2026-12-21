@@ -1,27 +1,75 @@
 {
   "name": "Jithin Krishna",
-  "role": "Senior React Native Developer",
-  "location": "Kerala, India",
-  "overview": "Experienced Senior React Native Developer with 3+ years of experience building secure, scalable, and high-performance fintech & healthcare applications. Expert in architecting mobile solutions, app security, mentoring developers, and product collaboration.",
-  
+  "role": "Co-Founder & Chief Strategy Officer at Codenzic Innovations",
+  "location": "Muscat, Oman",
+  "overview": "I'm Co-Founder & Chief Strategy Officer at Codenzic Innovations. I help businesses transform operations through enterprise software, automation and AI. Before that I was a founding member at Mykare Health, where I led React Native development on fintech and healthcare products.",
   "skills": {
-    "languages": ["JavaScript", "TypeScript"],
-    "frontend": ["React", "Next.js", "Vite", "Tailwind CSS", "Styled Components"],
-    "mobile": ["React Native"],
-    "state_management": ["Zustand", "TanStack Query"],
-    "backend": ["Node.js", "Express.js", "Strapi"],
-    "cloud_and_db": ["Firebase", "AWS CodeBuild Pipeline"],
-    "security": ["FreeRASP", "SSL Pinning", "Threat Monitoring"],
-    "payments_and_analytics": ["Cashfree SDK", "Mixpanel", "AppsFlyer"],
-    "other_tools": ["Git", "NPM", "Yarn"],
-    "methodologies": ["Agile", "Scrum"]
+    "languages": [
+      "JavaScript",
+      "TypeScript",
+      "Java"
+    ],
+    "frontend": [
+      "React",
+      "Next.js",
+      "Vite",
+      "Tailwind CSS",
+      "Styled Components"
+    ],
+    "mobile": [
+      "React Native",
+      "Flutter"
+    ],
+    "state_management": [
+      "Zustand",
+      "TanStack Query"
+    ],
+    "backend": [
+      "Node.js",
+      "Express.js",
+      "Strapi",
+      "Spring Boot"
+    ],
+    "cloud_and_db": [
+      "PostgreSQL",
+      "MongoDB",
+      "Firebase",
+      "AWS CodeBuild Pipeline"
+    ],
+    "security": [
+      "FreeRASP",
+      "SSL Pinning",
+      "Threat Monitoring"
+    ],
+    "payments_and_analytics": [
+      "Cashfree SDK",
+      "Mixpanel",
+      "AppsFlyer"
+    ],
+    "other_tools": [
+      "Git",
+      "NPM",
+      "Yarn"
+    ],
+    "methodologies": [
+      "Agile",
+      "Scrum"
+    ]
   },
-
   "experience": [
     {
+      "company": "Codenzic Innovations",
+      "duration": "Now",
+      "title": "Co-Founder & Chief Strategy Officer",
+      "responsibilities": [
+        "Aligning technology with growth for GCC and Indian businesses.",
+        "Building enterprise platforms, bespoke AI solutions and business automation."
+      ]
+    },
+    {
       "company": "Mykare Health",
-      "duration": "Nov 2021 – Present",
-      "title": "Senior React Native Developer",
+      "duration": "From Nov 2021",
+      "title": "Founding member · Senior React Native Developer",
       "responsibilities": [
         "Architected and led the development of Mykare App, a hybrid fintech-healthcare platform.",
         "Built InstaKare — a healthcare on-demand service similar to Uber, connecting patients with caregivers and transport.",
@@ -61,47 +109,138 @@
       ]
     }
   ],
-
   "projects": [
+    {
+      "id": "tyreselect",
+      "name": "TyreSelect POS",
+      "tag": "Retail automation",
+      "company": "Codenzic Innovations",
+      "problem": "Fragmented inventory and manual retail tracking across outlets.",
+      "description": "Cloud-based automation for multi-outlet retail operations with live stock sync.",
+      "tech": [
+        "Multi-outlet",
+        "Live stock sync",
+        "Cloud"
+      ]
+    },
+    {
+      "id": "enterprise-crm",
+      "name": "Enterprise CRM",
+      "tag": "Customer management",
+      "company": "Codenzic Innovations",
+      "problem": "Inefficient lead pipeline and customer data trapped in silos.",
+      "description": "A bespoke management hub with AI lead scoring and automated follow-ups.",
+      "tech": [
+        "AI lead scoring",
+        "Automated follow-ups"
+      ]
+    },
+    {
+      "id": "erp-platform",
+      "name": "ERP Platform",
+      "tag": "Business ops",
+      "company": "Codenzic Innovations",
+      "problem": "Disjointed business units and slow operational reporting.",
+      "description": "A unified ERP core for seamless resource planning and real-time visibility.",
+      "tech": [
+        "Resource planning",
+        "Real-time reporting"
+      ]
+    },
     {
       "id": "mykare-app",
       "name": "Mykare App (Finhealth Platform)",
       "description": "A futuristic hybrid fintech-healthcare app enabling users to invest in mutual funds and digital gold while also booking patient care services.",
-      "tech": ["React Native", "TypeScript", "Firebase", "AppsFlyer", "Mixpanel", "Cashfree SDK", "FreeRASP", "SSL Pinning", "OTA Updates"],
-      "thumbnail": "/projects/mykare.png",
-      "caseStudy": "/projects/mykare/case-study.md"
+      "tech": [
+        "React Native",
+        "TypeScript",
+        "Firebase",
+        "AppsFlyer",
+        "Mixpanel",
+        "Cashfree SDK",
+        "FreeRASP",
+        "SSL Pinning",
+        "OTA Updates"
+      ],
+      "tag": "Fintech × Health",
+      "company": "Mykare Health"
     },
     {
       "id": "instakare",
       "name": "InstaKare",
       "description": "On-demand healthcare service connecting patients with caregivers and transport, similar to Uber for healthcare.",
-      "tech": ["React Native", "TypeScript", "Firebase", "Mixpanel"],
-      "thumbnail": "/projects/instakare.png",
-      "caseStudy": "/projects/instakare/case-study.md"
+      "tech": [
+        "React Native",
+        "TypeScript",
+        "Firebase",
+        "Mixpanel"
+      ],
+      "tag": "On-demand care",
+      "company": "Mykare Health"
     },
     {
       "id": "karemitra",
       "name": "KareMitra",
       "description": "A patient referral app for ASHA workers, medical staff, and travel agencies. Includes Google Places API and Firebase for real-time notifications.",
-      "tech": ["React Native", "Firebase", "Google Places API"],
-      "thumbnail": "/projects/karemitra.png",
-      "caseStudy": "/projects/karemitra/case-study.md"
+      "tech": [
+        "React Native",
+        "Firebase",
+        "Google Places API"
+      ],
+      "tag": "Patient referrals",
+      "company": "Mykare Health"
     },
     {
       "id": "karebuddy",
       "name": "KareBuddy",
       "description": "Caretaker workflow management app for hospitals. Sole developer for both Android and iOS development.",
-      "tech": ["React Native", "Styled Components", "Firebase"],
-      "thumbnail": "/projects/karebuddy.png",
-      "caseStudy": "/projects/karebuddy/case-study.md"
+      "tech": [
+        "React Native",
+        "Styled Components",
+        "Firebase"
+      ],
+      "tag": "Hospital ops",
+      "company": "Mykare Health"
     },
     {
       "id": "kareflow",
       "name": "KareFlow & KareFlow SaaS",
       "description": "CRM mobile app and SaaS platform with modules for Analytics, Leads, Marketing, and Bookings. Includes Truecaller-like popover for incoming calls.",
-      "tech": ["React Native", "React", "Tailwind", "Firebase"],
-      "thumbnail": "/projects/kareflow.png",
-      "caseStudy": "/projects/kareflow/case-study.md"
+      "tech": [
+        "React Native",
+        "React",
+        "Tailwind",
+        "Firebase"
+      ],
+      "tag": "CRM & SaaS",
+      "company": "Mykare Health"
     }
-  ]
+  ],
+  "philosophy": "Technology is valuable only when it creates measurable business impact.",
+  "contact": {
+    "email": "jithin@codenzic.com",
+    "whatsapp": "+91 90485 12163",
+    "linkedin": "https://www.linkedin.com/in/jithin-krishna-078680177/",
+    "github": "https://github.com/Jithinkrishnapu",
+    "x": "https://x.com/KrishnaJi29381",
+    "website": "https://jithinkrishna.com"
+  },
+  "company": {
+    "name": "Codenzic Innovations",
+    "url": "https://codenzic.com",
+    "based_in": "Kochi, India",
+    "markets": [
+      "India",
+      "UAE",
+      "KSA",
+      "Qatar",
+      "Oman"
+    ],
+    "what_we_do": [
+      "Enterprise platforms",
+      "Bespoke AI solutions",
+      "Business automation",
+      "Mobile & web products"
+    ]
+  }
 }
