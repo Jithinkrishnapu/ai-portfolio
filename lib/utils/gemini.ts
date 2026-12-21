@@ -1,22 +1,14 @@
-// utils/gemini.ts
+import type { HistoryItem } from '@/lib/chat-rules'
 
-export async function askGemini(prompt: string): Promise<string> {
-  try {
-    const res = await fetch("/api/gemini", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ inputText: prompt }),
-    });
-
-    const data = await res.json();
-
-    if (!data.success) {
-      return "I'm having trouble generating a response right now.";
-    }
-
-    return data.result || "I couldn't think of a response!";
-  } catch (err) {
-    console.error("Gemini error:", err);
-    return "Something went wrong while generating AI response.";
-  }
+/** Throws when no answer came back, so the UI can offer a retry. */
+export async function askGemini(prompt: string, history: HistoryItem[], signal: AbortSignal): Promise<string> {
+  const res = await fetch('/api/gemini', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ inputText: prompt, history }),
+    signal,
+  })
+  const data = await res.json()
+  if (!res.ok || !data.success || !data.result) throw new Error(data.error ?? 'No answer')
+  return data.result
 }

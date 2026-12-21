@@ -1,30 +1,31 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { Geist, Geist_Mono, Inter } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import "./globals.css"
+import type { Metadata, Viewport } from 'next'
+import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
+import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
-const _inter = Inter({ subsets: ["latin"] })
+const sans = Geist({ subsets: ['latin'], variable: '--font-geist' })
+const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
+const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-instrument' })
 
 export const metadata: Metadata = {
-  title: "Jithin - Senior Software Developer",
-  description: "Creative AI portfolio with Three.js animations",
-  generator: "v0.app",
+  metadataBase: new URL('https://ai.jithinkrishna.com'),
+  title: { default: "Ask Jithin's AI | Jithin Krishna", template: '%s | Jithin Krishna' },
+  description:
+    'Ask about the products, stack and career of Jithin Krishna, Co-Founder & Chief Strategy Officer at Codenzic Innovations.',
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export const viewport: Viewport = { themeColor: '#07080a' }
+
+// Runs before paint, so the embedded panel never flashes the full-page header.
+const detectEmbed = `if(window.self!==window.top)document.documentElement.dataset.embed=''`
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
-        <script async src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script dangerouslySetInnerHTML={{ __html: detectEmbed }} />
       </head>
-      <body className={`font-sans antialiased bg-background text-foreground`}>
+      <body className="grain font-sans antialiased">
         {children}
         <Analytics />
       </body>
